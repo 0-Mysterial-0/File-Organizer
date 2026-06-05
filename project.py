@@ -3,26 +3,21 @@ import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox
 from pathlib import Path
-
-
-class FileCategory:
+class filecategory:
     def __init__(self, name, extensions):
         self.name = name
         self.extensions = [e.lower() for e in extensions]
-
     def matches(self, suffix):
         return suffix.lower() in self.extensions
-
-
-class FileOrganizer:
+class fileorganizer:
     DEFAULT_CATEGORIES = [
-        FileCategory("Images",      [".jpg", ".jpeg", ".png", ".gif", ".webp"]),
-        FileCategory("Documents",   [".pdf", ".docx", ".txt", ".xlsx", ".csv"]),
-        FileCategory("Compressed",  [".zip", ".rar", ".7z", ".tar", ".gz"]),
-        FileCategory("Audio",       [".mp3", ".wav", ".aac", ".flac", ".ogg"]),
-        FileCategory("Video",       [".mp4", ".mkv", ".avi", ".mov", ".webm"]),
-        FileCategory("Executables", [".exe", ".msi", ".bat", ".sh"]),
-        FileCategory("Code",        [".py", ".js", ".c", ".cpp", ".h", ".html", ".css"]),
+        filecategory("Images",      [".jpg", ".jpeg", ".png", ".gif", ".webp"]),
+        filecategory("Documents",   [".pdf", ".docx", ".txt", ".xlsx", ".csv"]),
+        filecategory("Compressed",  [".zip", ".rar", ".7z", ".tar", ".gz"]),
+        filecategory("Audio",       [".mp3", ".wav", ".aac", ".flac", ".ogg"]),
+        filecategory("Video",       [".mp4", ".mkv", ".avi", ".mov", ".webm"]),
+        filecategory("Executables", [".exe", ".msi", ".bat", ".sh"]),
+        filecategory("Code",        [".py", ".js", ".c", ".cpp", ".h", ".html", ".css"]),
     ]
 
     def __init__(self):
@@ -68,9 +63,7 @@ class FileOrganizer:
                 results.append((item.name, category, str(e)))
 
         return results
-
-
-class App(tk.Tk):
+class app(tk.Tk):
     PALETTE = {
         "bg":      "#0d0f13",
         "surface": "#13161d",
@@ -90,7 +83,7 @@ class App(tk.Tk):
         self.configure(bg=self.PALETTE["bg"])
         self.geometry("680x500")
         self.resizable(True, True)
-        self.organizer = FileOrganizer()
+        self.organizer = fileorganizer()
         self._build()
 
     def _btn(self, parent, text, color, cmd, width=14):
@@ -198,7 +191,5 @@ class App(tk.Tk):
         self.log.insert("end", text, tag) if tag else self.log.insert("end", text)
         self.log.see("end")
         self.log.config(state="disabled")
-
-
 if __name__ == "__main__":
-    App().mainloop()
+    app().mainloop()
